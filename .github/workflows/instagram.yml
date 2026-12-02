@@ -1,0 +1,38 @@
+name: Instagram carousel
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # 11.00 WIB
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = cuma baca (aman), publish = posting jadwal hari ini"
+        default: check
+        type: choice
+        options: [check, publish]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: python3 scripts/ig.py ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}
+      - name: Simpan catatan post
+        if: always()
+        run: |
+          if ! git diff --quiet published.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+            git add published.json && git commit -m "Catat post IG" && git push
+          fi

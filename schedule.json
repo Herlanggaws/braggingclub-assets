@@ -1,0 +1,11 @@
+{
+  "_note": "Jadwal aktif. Workflow cuma publish entri di 'posts' yang tanggalnya (WIB) = hari ini. Kosong = nggak ada yang dipost. Entri 'proposed' TIDAK dipost.",
+  "posts": [],
+  "proposed": [
+    {"date": "2026-12-03", "folder": "02-anatomi-5k"},
+    {"date": "2026-12-04", "folder": "03-kamus-pelari"},
+    {"date": "2026-12-05", "folder": "04-gbk-minggu-pagi"},
+    {"date": "2026-12-06", "folder": "05-musim-hujan"},
+    {"date": "2026-12-07", "folder": "06-war-tiket"}
+  ]
+}
