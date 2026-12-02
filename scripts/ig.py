@@ -46,6 +46,13 @@ def resolve_account():
         iba = p.get("instagram_business_account")
         if iba:
             return "graph.facebook.com", iba["id"], iba.get("username")
+    biz = os.environ.get("BUSINESS_ID", "1897786968318900")
+    for edge in ("owned_instagram_accounts", "instagram_accounts"):
+        r = call("GET", "graph.facebook.com", f"{biz}/{edge}", fields="id,username")
+        print(f"business {edge}:", r.get("data", r.get("error", {}).get("message")))
+        for a in r.get("data", []):
+            if a.get("username", "").lower() == "braggingclub" or len(r["data"]) == 1:
+                return "graph.facebook.com", a["id"], a.get("username")
     sys.exit("GAGAL: token nggak nyambung ke akun Instagram mana pun.")
 
 
