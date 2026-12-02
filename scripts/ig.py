@@ -29,7 +29,7 @@ def resolve_account():
     print("graph.instagram.com /me:", {k: v for k, v in r.items() if k != "id"} if "error" not in r else r["error"].get("message"))
     if "error" not in r:
         return "graph.instagram.com", r.get("user_id") or r["id"], r.get("username")
-    fixed = os.environ.get("IG_USER_ID", "").strip()
+    fixed = (os.environ.get("IG_USER_ID") or "17841437629326148").strip()
     if fixed:
         r = call("GET", "graph.facebook.com", fixed, fields="id,username,media_count")
         print("graph.facebook.com /IG_USER_ID:", r)
