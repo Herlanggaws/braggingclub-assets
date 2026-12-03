@@ -2,7 +2,9 @@ name: Instagram carousel
 
 on:
   schedule:
-    - cron: "0 4 * * *"   # 11.00 WIB
+    - cron: "0 4 * * *"    # 11.00 WIB
+    - cron: "23 4 * * *"   # cadangan kalau cron pertama telat/terlewat (published.json mencegah dobel)
+    - cron: "52 4 * * *"   # cadangan kedua
   workflow_dispatch:
     inputs:
       mode:
