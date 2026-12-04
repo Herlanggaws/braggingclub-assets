@@ -1,5 +1,5 @@
 {
-  "_note": "Jadwal aktif (dikonfirmasi user 2 Des 2026). Workflow publish entri 'posts' yang tanggalnya (WIB) = hari ini, 11.00 WIB.",
+  "_note": "Jadwal aktif. 3-7 Des dikonfirmasi user 2 Des 2026; 10 Des 2026-1 Feb 2027 dikonfirmasi user 4 Des 2026. 12-kalah-undian sengaja belum dijadwalkan (tunggu tanggal pengumuman undian). Workflow publish entri 'posts' yang tanggalnya (WIB) = hari ini, 11.00 WIB.",
   "posts": [
     {
       "date": "2026-12-03",
@@ -20,6 +20,26 @@
     {
       "date": "2026-12-07",
       "folder": "06-war-tiket"
+    },
+    {
+      "date": "2026-12-10",
+      "folder": "07-laporan-keuangan"
+    },
+    {
+      "date": "2026-12-13",
+      "folder": "08-alasan-daftar-race"
+    },
+    {
+      "date": "2026-12-28",
+      "folder": "09-daftar-desember"
+    },
+    {
+      "date": "2027-01-20",
+      "folder": "10-struktur-grup-war"
+    },
+    {
+      "date": "2027-02-01",
+      "folder": "11-kalender-rencana"
     }
   ]
 }
