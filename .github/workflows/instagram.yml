@@ -12,6 +12,10 @@ on:
         default: check
         type: choice
         options: [check, publish]
+      folder:
+        description: "opsional: posting folder ini saja (abaikan tanggal)"
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -29,6 +33,7 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
+          ONLY_FOLDER: ${{ inputs.folder }}
         run: python3 scripts/ig.py ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}
       - name: Simpan catatan post
         if: always()

@@ -98,7 +98,11 @@ def main():
     today = os.environ.get("POST_DATE") or datetime.datetime.now(WIB).date().isoformat()
     sched = json.load(open("schedule.json"))["posts"]
     done = json.load(open("published.json"))
-    todo = [p for p in sched if p["date"] == today and p["folder"] not in done]
+    only = (os.environ.get("ONLY_FOLDER") or "").strip()
+    if only:
+        todo = [p for p in sched if p["folder"] == only and p["folder"] not in done]
+    else:
+        todo = [p for p in sched if p["date"] == today and p["folder"] not in done]
     if not todo:
         print(f"Nggak ada jadwal buat {today} (atau udah dipost).")
         return
