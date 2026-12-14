@@ -95,7 +95,11 @@ def main():
         lim = call("GET", host, f"{ig}/content_publishing_limit", fields="quota_usage,config")
         print("publishing limit:", lim)
         return
-    today = os.environ.get("POST_DATE") or datetime.datetime.now(WIB).date().isoformat()
+    now = datetime.datetime.now(WIB)
+    if os.environ.get("EVENT") == "schedule" and not (10 <= now.hour <= 13):
+        print(f"Cron telat ({now:%H:%M} WIB), di luar jam 10-13 WIB. Nggak posting biar nggak tayang jam aneh.")
+        return
+    today = os.environ.get("POST_DATE") or now.date().isoformat()
     sched = json.load(open("schedule.json"))["posts"]
     done = json.load(open("published.json"))
     only = (os.environ.get("ONLY_FOLDER") or "").strip()
